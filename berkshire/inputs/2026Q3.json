@@ -1,0 +1,504 @@
+{
+ "quarter": "2026Q3",
+ "as_of": "2026-09-30",
+ "_읽는 법": "금액은 백만 달러(일본 상사 이익은 십억 엔). 새 분기 파일은 워크플로가 SEC 공시로 자동 생성한다(13F·재무상태표 자동). _pending_manual에 남은 항목(level3_musd, equity_method_listed_carrying_musd, subs·checks)만 10-Q/10-K 보고 채우고 _pending_manual을 []로 바꿔 커밋하면 전체 7개 데이터가 같은 분기로 갱신된다. japan은 주주서한(2월 말), japan_res는 5개사 연간 결산(5월) 때만 고친다.",
+ "_pending_manual": [],
+ "_unclassified": [],
+ "f13": {
+  "rows_file": "13f_rows_2026Q3.txt",
+  "cover_rows": 89,
+  "cover_total_usd": 304196581325,
+  "equity_method_issuers": [
+   "KRAFT HEINZ CO",
+   "OCCIDENTAL PETE CORP"
+  ],
+  "filings": [
+   {
+    "accn": "0001193125-26-463399",
+    "form": "13F-HR",
+    "filed": "2026-11-16"
+   }
+  ]
+ },
+ "tenq": {
+  "form": "10-Q",
+  "accn": "0001193125-26-452412",
+  "filed": "2026-11-09"
+ },
+ "issuer_map": {
+  "AMERICAN EXPRESS CO": {
+   "company": "아메리칸 익스프레스 (American Express)",
+   "short": "아메리칸 익스프레스",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "카드"
+  },
+  "BANK OF AMER CORP": {
+   "company": "뱅크오브아메리카 (Bank of America)",
+   "short": "뱅크오브아메리카",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "은행"
+  },
+  "MOODYS CORP": {
+   "company": "무디스 (Moody's)",
+   "short": "무디스",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "신용평가"
+  },
+  "CHUBB LIMITED": {
+   "company": "처브 (Chubb)",
+   "short": "처브",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "손해보험"
+  },
+  "ALLY FINL INC": {
+   "company": "앨라이 파이낸셜 (Ally Financial)",
+   "short": "앨라이 파이낸셜",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "자동차금융"
+  },
+  "CAPITAL ONE FINL CORP": {
+   "company": "캐피털 원 (Capital One)",
+   "short": "캐피털 원",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "카드·은행"
+  },
+  "JEFFERIES FINANCIAL GROUP IN": {
+   "company": "제프리스 (Jefferies Financial Group)",
+   "short": "제프리스",
+   "industry": "금융",
+   "slug": "fin",
+   "sub_industry": "투자은행"
+  },
+  "APPLE INC": {
+   "company": "애플 (Apple)",
+   "short": "애플",
+   "industry": "IT",
+   "slug": "it",
+   "sub_industry": "기기·서비스"
+  },
+  "VERISIGN INC": {
+   "company": "베리사인 (VeriSign)",
+   "short": "베리사인",
+   "industry": "IT",
+   "slug": "it",
+   "sub_industry": "도메인 등록 인프라"
+  },
+  "BENDING SPOONS SPA": {
+   "company": "벤딩 스푼스 (Bending Spoons)",
+   "short": "벤딩 스푼스",
+   "industry": "IT",
+   "slug": "it",
+   "sub_industry": "디지털 서비스 인수·운영"
+  },
+  "COCA COLA CO": {
+   "company": "코카콜라 (Coca-Cola)",
+   "short": "코카콜라",
+   "industry": "필수소비재",
+   "slug": "stp",
+   "sub_industry": "음료"
+  },
+  "KRAFT HEINZ CO": {
+   "company": "크래프트 하인즈 (Kraft Heinz)",
+   "short": "크래프트 하인즈",
+   "industry": "필수소비재",
+   "slug": "stp",
+   "sub_industry": "가공식품"
+  },
+  "KROGER CO": {
+   "company": "크로거 (Kroger)",
+   "short": "크로거",
+   "industry": "필수소비재",
+   "slug": "stp",
+   "sub_industry": "식품 유통"
+  },
+  "ALPHABET INC": {
+   "company": "알파벳 (Alphabet, A주 78,791,167 + C주 27,188,433)",
+   "short": "알파벳",
+   "industry": "커뮤니케이션·미디어",
+   "slug": "com",
+   "sub_industry": "검색·광고·클라우드"
+  },
+  "SIRIUSXM HOLDINGS INC": {
+   "company": "시리우스XM (SiriusXM)",
+   "short": "시리우스XM",
+   "industry": "커뮤니케이션·미디어",
+   "slug": "com",
+   "sub_industry": "위성라디오"
+  },
+  "LIBERTY LIVE HOLDINGS INC": {
+   "company": "리버티 라이브 홀딩스 (Liberty Live, A·C 합산)",
+   "short": "리버티 라이브",
+   "industry": "커뮤니케이션·미디어",
+   "slug": "com",
+   "sub_industry": "라이브네이션 지분 보유"
+  },
+  "NEW YORK TIMES CO MTN BE": {
+   "company": "뉴욕타임스 (New York Times)",
+   "short": "뉴욕타임스",
+   "industry": "커뮤니케이션·미디어",
+   "slug": "com",
+   "sub_industry": "신문·디지털 구독"
+  },
+  "CHEVRON CORPORATION": {
+   "company": "셰브론 (Chevron)",
+   "short": "셰브론",
+   "industry": "에너지",
+   "slug": "eng",
+   "sub_industry": "석유·가스"
+  },
+  "OCCIDENTAL PETE CORP": {
+   "company": "옥시덴탈 페트롤리엄 (Occidental)",
+   "short": "옥시덴탈",
+   "industry": "에너지",
+   "slug": "eng",
+   "sub_industry": "석유·가스"
+  },
+  "DELTA AIR LINES INC": {
+   "company": "델타항공 (Delta Air Lines)",
+   "short": "델타항공",
+   "industry": "산업재(항공)",
+   "slug": "air",
+   "sub_industry": "항공"
+  },
+  "DAVITA INC": {
+   "company": "다비타 (DaVita)",
+   "short": "다비타",
+   "industry": "헬스케어",
+   "slug": "hc",
+   "sub_industry": "신장투석"
+  },
+  "LENNAR CORP": {
+   "company": "레나 (Lennar, A·B 합산)",
+   "short": "레나",
+   "industry": "임의소비재",
+   "slug": "dis",
+   "sub_industry": "주택건설"
+  },
+  "MACYS INC": {
+   "company": "메이시스 (Macy's)",
+   "short": "메이시스",
+   "industry": "임의소비재",
+   "slug": "dis",
+   "sub_industry": "백화점"
+  },
+  "NVR INC": {
+   "company": "NVR",
+   "short": "NVR",
+   "industry": "임의소비재",
+   "slug": "dis",
+   "sub_industry": "주택건설"
+  },
+  "D R HORTON INC": {
+   "company": "D.R. 호튼 (D.R. Horton)",
+   "short": "D.R. 호튼",
+   "industry": "임의소비재",
+   "slug": "dis",
+   "sub_industry": "주택건설"
+  },
+  "NUCOR CORP": {
+   "company": "뉴코 (Nucor)",
+   "short": "뉴코",
+   "industry": "소재",
+   "slug": "mat",
+   "sub_industry": "철강"
+  },
+  "LOUISIANA PAC CORP": {
+   "company": "루이지애나-퍼시픽 (Louisiana-Pacific)",
+   "short": "루이지애나-퍼시픽",
+   "industry": "소재",
+   "slug": "mat",
+   "sub_industry": "건축용 목재"
+  }
+ },
+ "balance_musd": {
+  "equity_securities": 335515,
+  "equity_method": 20650,
+  "cash": 40700,
+  "tbills": 336735,
+  "fixed_maturity": 17082,
+  "total_assets": 1303907
+ },
+ "balance_labels": {
+  "equity_securities": "지분증권 (공정가치)",
+  "equity_method": "지분법 투자 (크래프트 하인즈, 옥시덴탈, 버카디아)",
+  "cash": "현금·현금성자산",
+  "tbills": "미국 단기국채",
+  "fixed_maturity": "채권",
+  "subsidiary_assets": "자회사 사업자산 (총자산에서 위 항목을 뺀 계산치)",
+  "total_assets": "총자산"
+ },
+ "equity_method_listed_carrying_musd": {
+  "KRAFT HEINZ CO": 8831,
+  "OCCIDENTAL PETE CORP": 11359
+ },
+ "level3_musd": {
+  "total": 10356,
+  "oxy_preferred": 9017,
+  "oxy_warrants": 1236
+ },
+ "bridge_labels": {
+  "f13_total": {
+   "item": "13F 총액",
+   "basis": "13F 표지"
+  },
+  "eq_method": {
+   "item": "(−) 지분법으로 빠지는 크래프트 하인즈·옥시덴탈 보통주",
+   "basis": "13F, 10-Q 주석 5"
+  },
+  "oxy_pref": {
+   "item": "(+) 옥시덴탈 우선주",
+   "basis": "10-Q 공정가치 주석 (Level 3)"
+  },
+  "oxy_warrant": {
+   "item": "(+) 옥시덴탈 워런트",
+   "basis": "10-Q 공정가치 주석 (Level 3)"
+  },
+  "other_l3": {
+   "item": "(+) 기타 Level 3 지분증권",
+   "basis": "Level 3 합계 {l3_total}에서 위 두 줄을 뺀 계산치"
+  },
+  "residual": {
+   "item": "(+) 잔여: 13F 비대상 상장주 등",
+   "basis": "계산치"
+  },
+  "eq_total": {
+   "item": "10-Q 지분증권 합계",
+   "basis": "10-Q 주석 4"
+  }
+ },
+ "japan": [
+  {
+   "company": "미쓰비시상사",
+   "ownership_pct": 10.8,
+   "cost_musd": 4248,
+   "market_musd": 9207,
+   "dividend_musd": 273
+  },
+  {
+   "company": "이토추상사",
+   "ownership_pct": 10.1,
+   "cost_musd": 4165,
+   "market_musd": 8886,
+   "dividend_musd": 181
+  },
+  {
+   "company": "미쓰이물산",
+   "ownership_pct": 10.4,
+   "cost_musd": 3490,
+   "market_musd": 8785,
+   "dividend_musd": 201
+  },
+  {
+   "company": "마루베니",
+   "ownership_pct": 9.8,
+   "cost_musd": 1572,
+   "market_musd": 4468,
+   "dividend_musd": 105
+  },
+  {
+   "company": "스미토모상사",
+   "ownership_pct": 9.7,
+   "cost_musd": 1907,
+   "market_musd": 4022,
+   "dividend_musd": 102
+  }
+ ],
+ "subs": [
+  {
+   "segment": "GEICO",
+   "industry": "보험 인수",
+   "companies": "GEICO (자동차보험)",
+   "revenue_musd": 33882,
+   "pretax_musd": 3392
+  },
+  {
+   "segment": "BH Primary",
+   "industry": "보험 인수",
+   "companies": "BHSI, RSUI, CapSpecialty, BHHC, MedPro, MLMIC, GUARD, NICO Primary, BH Direct, USLI",
+   "revenue_musd": 13886,
+   "pretax_musd": 868
+  },
+  {
+   "segment": "BH Reinsurance",
+   "industry": "보험 인수",
+   "companies": "NICO, General Re, TransRe, BHLN",
+   "revenue_musd": 19147,
+   "pretax_musd": 1868
+  },
+  {
+   "segment": "보험 자회사 투자자산",
+   "industry": "보험 투자수익",
+   "companies": "배당 35.9억 + 이자 등 67.2억 달러",
+   "revenue_musd": 10333,
+   "pretax_musd": 10308
+  },
+  {
+   "segment": "BNSF",
+   "industry": "철도",
+   "companies": "BNSF",
+   "revenue_musd": 19512,
+   "pretax_musd": 6147
+  },
+  {
+   "segment": "BHE",
+   "industry": "유틸리티·에너지",
+   "companies": "PacifiCorp, MidAmerican Energy, NV Energy, Northern Powergrid, BHE GT&S, Northern Natural Gas, Kern River, AltaLink, HomeServices",
+   "revenue_musd": 21166,
+   "pretax_musd": 2427
+  },
+  {
+   "segment": "산업재",
+   "industry": "제조",
+   "companies": "Precision Castparts, Lubrizol, IMC, Marmon, CTB, LSPI, W&W AFCO Steel, Bell Laboratories, OxyChem",
+   "revenue_musd": 35546,
+   "pretax_musd": 6845
+  },
+  {
+   "segment": "건축재",
+   "industry": "제조",
+   "companies": "Clayton Homes, Taylor Morrison, Shaw, Johns Manville, Benjamin Moore, MiTek",
+   "revenue_musd": 21346,
+   "pretax_musd": 3033
+  },
+  {
+   "segment": "소비재",
+   "industry": "제조",
+   "companies": "Forest River, Fruit of the Loom, Garan, Fechheimer, BH Shoe, Brooks, Duracell, Jazwares, Richline, Larson-Juhl",
+   "revenue_musd": 10349,
+   "pretax_musd": 1159
+  },
+  {
+   "segment": "서비스",
+   "industry": "서비스",
+   "companies": "NetJets, FlightSafety, TTI, XTRA, IPS, Dairy Queen, Business Wire, CORT, WPLG, Charter Brokerage",
+   "revenue_musd": 20401,
+   "pretax_musd": 2508
+  },
+  {
+   "segment": "소매",
+   "industry": "소매",
+   "companies": "BH Automotive, Nebraska Furniture Mart, R.C. Willey, Star Furniture, Jordan's, Borsheims, Helzberg, Ben Bridge, See's Candies, Pampered Chef, Oriental Trading, Louis",
+   "revenue_musd": 14451,
+   "pretax_musd": 982
+  },
+  {
+   "segment": "McLane",
+   "industry": "도매유통",
+   "companies": "McLane (식품·잡화 도매)",
+   "revenue_musd": 36381,
+   "pretax_musd": 452
+  },
+  {
+   "segment": "Pilot",
+   "industry": "연료 유통",
+   "companies": "Pilot Travel Centers",
+   "revenue_musd": 42322,
+   "pretax_musd": 423
+  }
+ ],
+ "japan_res": [
+  {
+   "company": "미쓰이물산",
+   "mm_profit_bnyen": 253.6,
+   "net_profit_bnyen": 834.0,
+   "interests": "철광석: Robe River 33%, BHP 합작(Mt Newman 등) 7%, Vale 6.71%, Rhodes Ridge 40%(2030년 첫 생산 목표). 구리: Collahuasi 12%, Anglo American Sur 9.5%. 원료탄: Kestrel 20%. 니켈: Taganito 15%. LNG: ADNOC LNG 15%, Sakhalin II 12.5%, Cameron 16.6%"
+  },
+  {
+   "company": "미쓰비시상사",
+   "mm_profit_bnyen": 204.5,
+   "net_profit_bnyen": 800.5,
+   "interests": "원료탄: BMA 50%. 구리: Quellaveco 40%, Anglo American Sur 20.44%, Antamina 10%, Escondida 8.25%, Los Pelambres 5%. 철광석: IOC 26.2%. LNG: 13개 프로젝트 지분 생산능력 연 1,490만 톤 (Cameron 33.3%, Brunei 25%, LNG Canada 15%, Sakhalin 2 10% 등)"
+  },
+  {
+   "company": "마루베니",
+   "mm_profit_bnyen": 134.3,
+   "net_profit_bnyen": 543.9,
+   "interests": "구리(칠레): Centinela 30%, Antucoya 30%, Los Pelambres 12.5%. 철광석: Roy Hill 15%. 호주 원료탄, 캐나다·호주 알루미늄 제련"
+  },
+  {
+   "company": "이토추상사",
+   "mm_profit_bnyen": 143.5,
+   "net_profit_bnyen": 900.3,
+   "interests": "철광석: BHP 서호주 합작, CSN Mineração 18.1%, AMMC 7.44%. 철광석 권익 물량 약 3,000만 톤. 원료탄: Oaky Creek 20%, Maules Creek 15%, Fitzroy 30%, Allegheny 25%. 백금족·니켈: Platreef 10%"
+  },
+  {
+   "company": "스미토모상사",
+   "mm_profit_bnyen": 82.3,
+   "net_profit_bnyen": 600.3,
+   "interests": "구리: Cerro Verde(페루), Quebrada Blanca(칠레). 철광석·망간: Assmang(남아공), Mineração Usiminas(브라질). 알루미늄: Press Metal(말레이시아). 니켈 Ambatovy는 2026년 5월 지분 전량 양도"
+  }
+ ],
+ "checks": {
+  "subs_revenue_musd": 298722,
+  "subs_pretax_musd": 40412,
+  "japan_cost_musd": 15382,
+  "japan_market_musd": 35368,
+  "japan_dividend_musd": 862
+ },
+ "meta": {
+  "asset_split": [
+   {
+    "label": "원자료",
+    "value": "Form 10-Q 2026년 3분기 재무상태표·주석 4·5, Form 13F-HR (2026-09-30 기준)"
+   },
+   {
+    "label": "가공",
+    "value": "총자산 1,303,907백만 달러를 상장·비상장·현금성으로 재분류. 13F 밖 상장주와 자회사 사업자산은 계산치. 상장은 시가, 비상장 자회사는 부채 차감 전 장부상 자산"
+   }
+  ],
+  "balance": [
+   {
+    "label": "원자료",
+    "value": "Form 10-Q 2026년 3분기 연결재무상태표 (2026-09-30)"
+   }
+  ],
+  "holdings": [
+   {
+    "label": "원자료",
+    "value": "Form 13F-HR (2026-09-30 기준, 2026-11-16 제출), 정보표 89행"
+   },
+   {
+    "label": "가공",
+    "value": "발행사별로 행을 합산. 산업군과 세부 업종은 각 사 사업 내용을 보고 직접 분류. 비중 = 평가액 ÷ 13F 총액 304,196,581,325달러"
+   }
+  ],
+  "bridge": [
+   {
+    "label": "원자료",
+    "value": "Form 13F-HR 표지, Form 10-Q 2026년 3분기 주석 4·5와 공정가치 주석"
+   }
+  ],
+  "japan": [
+   {
+    "label": "원자료",
+    "value": "Berkshire Hathaway 2025 Annual Report 주주서한 (2025-12-31 기준)"
+   }
+  ],
+  "japan_res": [
+   {
+    "label": "원자료",
+    "value": "각 사 2025회계연도(2025.4~2026.3) 결산 설명자료·IR 자료·보도자료"
+   },
+   {
+    "label": "가공",
+    "value": "비중 = 금속·광물 부문 순이익 ÷ 전체 순이익. 지분율은 각 사 공시분"
+   }
+  ],
+  "subs": [
+   {
+    "label": "원자료",
+    "value": "Form 10-Q 2026년 3분기 주석 24·MD&A (2026년 1~9월 누적), Form 10-K 2025 Item 1"
+   },
+   {
+    "label": "가공",
+    "value": "이익 비중 = 부문 세전이익 ÷ 영업부문 합계 40,412백만 달러"
+   }
+  ]
+ }
+}
