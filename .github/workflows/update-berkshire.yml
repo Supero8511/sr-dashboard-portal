@@ -1,0 +1,90 @@
+name: update-berkshire
+
+# 버크셔 포트폴리오 탭: SEC 13F·10-Q/10-K 공시를 매일 확인해 docs/berkshire_data.js 갱신
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 매일 11:23 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "berkshire/inputs/**"
+      - "scripts/berkshire_update.py"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-berkshire
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: SEC 확인 및 빌드
+        id: run
+        env:
+          # SEC는 연락처가 담긴 User-Agent를 요구함. 저장소 Variables에 SEC_USER_AGENT("이름 이메일")를 넣으면 그 값을 씀
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python3 scripts/berkshire_update.py ${{ github.event_name == 'workflow_dispatch' && '--verify' || '' }}
+
+      - name: 변경분 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/berkshire_data.js berkshire/inputs
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "버크셔 데이터 자동 갱신 ${{ steps.run.outputs.quarter }} (${{ steps.run.outputs.mode }})"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: 수동 입력 필요 시 이슈 열기
+        if: steps.run.outputs.new_quarter != '' && (steps.run.outputs.pending != '' || steps.run.outputs.unclassified != '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          Q: ${{ steps.run.outputs.new_quarter }}
+          PENDING: ${{ steps.run.outputs.pending }}
+          UNCLASSIFIED: ${{ steps.run.outputs.unclassified }}
+        run: |
+          TITLE="버크셔 ${Q} 수동 입력 필요"
+          if gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[].number' | grep -q .; then
+            echo "이미 열린 이슈 있음"
+            exit 0
+          fi
+          {
+            echo "SEC 공시로 **${Q}** 13F 보유종목·재무상태표는 자동 반영됐습니다. 아래 항목만 채우면 대사·자산구성·영업부문까지 같은 분기로 갱신됩니다."
+            echo
+            echo "파일: \`berkshire/inputs/${Q}.json\`"
+            echo
+            if [ -n "$PENDING" ]; then
+              echo "### 10-Q/10-K 보고 채울 값 (현재 직전 분기 값이 복사돼 있음)"
+              echo "- \`level3_musd\`: 공정가치 주석의 Level 3 지분증권 합계(total), 옥시덴탈 우선주(oxy_preferred)·워런트(oxy_warrants)"
+              echo "- \`equity_method_listed_carrying_musd\`: 지분법 주석의 크래프트 하인즈·옥시덴탈 장부가"
+              echo "- \`subs\`: 영업부문 주석의 부문별 매출·세전이익, 그리고 \`checks.subs_revenue_musd\`, \`checks.subs_pretax_musd\`(주석 합계)"
+              echo "- 다 채웠으면 \`_pending_manual\`을 \`[]\`로 바꿔 커밋 → 워크플로가 검산 후 7개 데이터 모두 갱신"
+              echo
+            fi
+            if [ -n "$UNCLASSIFIED" ]; then
+              echo "### 산업군 미분류 신규 종목 (탭에는 '미분류'로 표시 중)"
+              echo "$UNCLASSIFIED" | tr ',' '\n' | sed 's/^/- /'
+              echo
+              echo "\`issuer_map\`에서 해당 종목의 company·short·industry·slug·sub_industry를 고치고 \`_unclassified\`에서 지우면 됩니다."
+              echo
+            fi
+            echo "Claude에게 이 이슈와 10-Q/10-K 링크를 주고 \"버크셔 ${Q} 수동 입력 채워줘\"라고 해도 됩니다."
+          } > body.md
+          gh issue create --title "$TITLE" --body-file body.md
