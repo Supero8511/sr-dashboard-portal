@@ -52,6 +52,61 @@ def yoy(s):
     return (s / s.shift(12) - 1) * 100
 
 
+KB_API = "https://data-api.kbland.kr/bfmstat/weekMnthlyHuseTrnd/priceIndex"
+
+
+def read_kb_api():
+    """KB 데이터허브 월간 아파트 매매가격지수(전국) 레벨. 무인증 JSON, 기간=99 → 1986-01부터 전 기간"""
+    q = urllib.parse.urlencode({"기간": "99", "매매전세코드": "01", "매물종별구분": "01", "월간주간구분코드": "01",
+                                "지역코드": "", "조회시작일자": "", "조회종료일자": "", "메뉴코드": "1", "type": "false"})
+    req = urllib.request.Request(KB_API + "?" + q, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    code = str((j.get("dataHeader") or {}).get("resultCode"))
+    if code != "10000":
+        raise RuntimeError(f"KB API 오류 응답 resultCode={code}")
+    d = j["dataBody"]["data"]
+    row = next((x for x in d["데이터리스트"] if x.get("지역명") == "전국"), None)
+    if row is None:
+        raise RuntimeError("KB 응답에서 '전국' 행을 찾지 못함")
+    months = d["날짜리스트"]
+    vals = pd.to_numeric(pd.Series(row["dataList"][:len(months)]), errors="coerce").values  # 꼬리 통계값 3개 탈락
+    s = pd.Series(vals, index=pd.to_datetime([str(m) + "01" for m in months], format="%Y%m%d")).dropna()
+    if len(s) < 240 or s.index[-1] < pd.Timestamp.today() - pd.DateOffset(months=4):
+        raise RuntimeError(f"KB API 응답이 짧거나 오래됨 ({len(s)}개월, 마지막 {s.index[-1]:%Y-%m})")
+    log(f"KB API: 업데이트 {d.get('업데이트일자')} / {s.index[0]:%Y-%m}~{s.index[-1]:%Y-%m} ({len(s)}개월)")
+    return s
+
+
+def kb_yoy():
+    """KB 전국 아파트 매매 YoY.
+    data/manual 엑셀이 있으면 그 값은 그대로 두고(기존 이력 무개정), 엑셀 마지막 달부터는 KB API 월간지수로 잇는다.
+    (엑셀 마지막 달은 주간 몇 개만 평균된 잠정치일 수 있어 API 값으로 대체)
+    한쪽이 실패하면 다른 쪽만으로 진행하고, 둘 다 실패하면 멈춘다."""
+    xl = api = None
+    try:
+        xl = yoy(read_kb()).dropna()
+    except Exception as e:
+        log(f"KB 엑셀 사용 안 함: {e}")
+    try:
+        api = yoy(read_kb_api()).dropna()
+    except Exception as e:
+        log(f"KB API 실패 — 엑셀 값만 사용: {e}")
+    if xl is None and api is None:
+        raise RuntimeError("KB 엑셀·API 모두 사용할 수 없음")
+    if api is None:
+        return xl
+    if xl is None:
+        return api
+    cut = xl.index[-1]
+    ov = xl.index[xl.index < cut].intersection(api.index)[-12:]
+    if len(ov):
+        log(f"KB 엑셀↔API YoY 최근 {len(ov)}개월 최대 차이 {(xl[ov] - api[ov]).abs().max():.2f}%p")
+    out = pd.concat([xl[xl.index < cut], api[api.index >= cut]])
+    log(f"KB YoY: 엑셀 ~{xl.index[xl.index < cut][-1]:%Y-%m} + API {cut:%Y-%m}~{out.index[-1]:%Y-%m}")
+    return out
+
+
 def pack(s, start):
     s = s.dropna()
     s = s[s.index >= start]
@@ -458,12 +513,11 @@ def main():
 
     # --- 미국 (FRED) ---
     pce, cs, cpius, m2us = map(fred, ["PCEPI", "CSUSHPISA", "CPIAUCSL", "M2SL"])
-      cpius = cpius.asfreq("MS").interpolate(limit=1, limit_area="inside")  # BLS 2025-10 미발표 보간
+    cpius = cpius.asfreq("MS").interpolate(limit=1, limit_area="inside")  # BLS 2025-10 미발표 보간
     us_sr = 0.7 * yoy(pce) + 0.3 * yoy(cs)
 
     # --- 한국 ---
-    kb = read_kb()
-    kb_y = yoy(kb)
+    kb_y = kb_yoy()
     seed_sr = to_series(seed_kr.get("sr"))
     seed_cpi = to_series(seed_kr.get("cpi"))
     seed_m2 = to_series(seed_kr.get("m2"))
