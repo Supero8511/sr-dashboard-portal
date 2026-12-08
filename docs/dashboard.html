@@ -203,6 +203,8 @@ a{color:#1f5fd6}
 <script src="dots.js"></script>
 <script src="fiscal.js"></script>
 <script src="delinq.js"></script>
+<script src="berkshire_data.js"></script>
+<script src="berkshire.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function el(tag, cls, html) {
@@ -772,7 +774,8 @@ const TABS = [
   { key: "rates", label: "지표금리 현황", render: buildRatesPane },
   { key: "dots", label: "SEP 점도표", render: buildDotsPane },
   { key: "fiscal", label: "재정적자", render: buildFiscalPane },
-  { key: "delinq", label: "자동차대출 연체율", render: buildDelinqPane }
+  { key: "delinq", label: "자동차대출 연체율", render: buildDelinqPane },
+  { key: "berkshire", label: "버크셔 포트폴리오", render: (el) => buildBerkshirePane(el) }
 ];
 const navEl = document.getElementById("nav");
 const contentEl = document.getElementById("content");
