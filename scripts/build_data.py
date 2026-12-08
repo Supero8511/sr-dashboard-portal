@@ -458,6 +458,7 @@ def main():
 
     # --- 미국 (FRED) ---
     pce, cs, cpius, m2us = map(fred, ["PCEPI", "CSUSHPISA", "CPIAUCSL", "M2SL"])
+      cpius = cpius.asfreq("MS").interpolate(limit=1, limit_area="inside")  # BLS 2025-10 미발표 보간
     us_sr = 0.7 * yoy(pce) + 0.3 * yoy(cs)
 
     # --- 한국 ---
