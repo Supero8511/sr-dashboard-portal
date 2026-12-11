@@ -10,7 +10,12 @@
 방지)를 자동화 안에서도 지키기 위함이다.
 
 원천:
-  - FOMC : FRED DFEDTARU/DFEDTARL (목표범위 상·하단, 일별, 공식) — FRED_API_KEY 필요
+  - FOMC : FRED DFEDTARU/DFEDTARL (목표범위 상·하단, 일별, 공식) — FRED_API_KEY 필요.
+           신규 목표범위는 결정일 당일이 아니라 통상 결정일 다음날부터 발효된다(성명문의
+           "effective <결정일+1>" 관행) — 결정일 당일 관측치는 아직 구(舊)금리일 수 있어
+           결정일+1부터 조회한다(2026-12-11: 12/9 FOMC 인상을 결정일 당일 구금리로
+           오판해 '동결'로 잘못 기입했던 버그 수정 — ECB와 동일한 결정일/발효일 괴리
+           문제).
   - BOK  : ECOS 722Y001/0101000 (한국은행 기준금리, 일별, 공식) — ECOS_API_KEY 필요
   - ECB  : ECB Data Portal API FM.D.U2.EUR.4F.KR.DFR.LEV (수신금리 DFR, 일별, 공식,
            키 불필요) — 값이 바뀐 날짜를 그대로 발효일(5번째 요소)로 사용.
@@ -61,14 +66,16 @@ def _fred_obs(series_id, start):
 def fomc_rate(decision_date):
     if not FRED_KEY:
         return None, "FRED_API_KEY 없음"
-    start = decision_date.isoformat()
+    # 신규 목표범위는 결정일 다음날부터 발효 — 결정일 당일 관측치는 구(舊)금리일 수
+    # 있으므로 그 값을 '확정 결과'로 오판하지 않도록 반드시 결정일+1부터 조회한다.
+    start = (decision_date + datetime.timedelta(days=1)).isoformat()
     try:
         lo = _fred_obs("DFEDTARL", start)
         hi = _fred_obs("DFEDTARU", start)
     except Exception as e:
         return None, f"FRED 조회 실패: {e}"
     if not lo or not hi:
-        return None, "결정일 이후 관측치 없음(아직 미반영)"
+        return None, "결정일 이후(발효일) 관측치 없음(아직 미반영)"
     lo_d, lo_v = lo[0]
     hi_d, hi_v = hi[0]
     if lo_d != hi_d:
